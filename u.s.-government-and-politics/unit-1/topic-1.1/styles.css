@@ -45,24 +45,16 @@ html, body {
 .next-topic-link:visited {
   position: absolute;
   right: 0;
-  top: 15px; /* Aligns it vertically with the top title row like your Unit pages */
+  top: 15px;
   color: #ffffff;
   text-decoration: none;
   font-weight: bold;
   font-size: 1.05rem;
+  transition: transform 0.2s ease-in-out;
 }
 
 .next-topic-link:hover {
   text-decoration: underline;
-}
-
-/* Smooth hover transition for the arrow */
-.next-topic-link .arrow {
-  display: inline-block;
-  transition: transform 0.2s ease-in-out;
-}
-
-.next-topic-link:hover .arrow {
   transform: translateX(5px);
 }
 
