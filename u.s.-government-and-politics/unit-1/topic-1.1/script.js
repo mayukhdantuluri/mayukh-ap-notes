@@ -1,14 +1,18 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
   // 1. Toggle AP Key Term Highlights
   const highlightBtn = document.getElementById("toggle-highlights-btn");
   const keyTerms = document.querySelectorAll(".key-term");
   let highlightsActive = false;
 
   if (highlightBtn) {
-    highlightBtn.addEventListener("click", () => {
+    highlightBtn.addEventListener("click", function () {
       highlightsActive = !highlightsActive;
-      keyTerms.forEach((term) => {
-        term.classList.toggle("highlighted", highlightsActive);
+      keyTerms.forEach(function (term) {
+        if (highlightsActive) {
+          term.classList.add("highlighted");
+        } else {
+          term.classList.remove("highlighted");
+        }
       });
       highlightBtn.textContent = highlightsActive
         ? "Clear Key Term Highlights"
@@ -20,10 +24,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const options = document.querySelectorAll(".quiz-option");
   const feedback = document.getElementById("quiz-feedback");
 
-  options.forEach((button) => {
-    button.addEventListener("click", () => {
-      // Reset previous states
-      options.forEach((btn) => {
+  options.forEach(function (button) {
+    button.addEventListener("click", function () {
+      options.forEach(function (btn) {
         btn.classList.remove("correct", "incorrect");
       });
 
