@@ -1,0 +1,309 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+/* Header Banner */
+.header-banner {
+  background-color: #551d75;
+  color: #ffffff;
+  padding: 25px 40px;
+}
+
+.header-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.title-group {
+  text-align: center;
+  flex-grow: 1;
+}
+
+.main-title {
+  font-size: 3.6rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 1.8rem;
+  margin: 5px 0 0 0;
+  font-weight: normal;
+}
+
+/* Header Navigation Links */
+.header-banner a,
+.header-banner a:link,
+.header-banner a:visited,
+.prev-unit-link,
+.prev-unit-link:link,
+.prev-unit-link:visited,
+.next-unit-link,
+.next-unit-link:link,
+.next-unit-link:visited {
+  color: #ffffff !important;
+  text-decoration: none !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  position: absolute;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.prev-unit-link {
+  left: 0;
+}
+
+.next-unit-link {
+  right: 0;
+}
+
+/* Hover Shift Left for Previous Topic */
+.prev-unit-link:hover {
+  transform: translateX(-6px);
+  opacity: 0.9;
+}
+
+/* Hover Shift Right for Next Topic */
+.next-unit-link:hover {
+  transform: translateX(6px);
+  opacity: 0.9;
+}
+
+.arrow {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+/* Layout Wrapper */
+.wrapper {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 30px 20px 70px 20px;
+}
+
+.back-link,
+.back-link:link {
+  display: inline-block;
+  color: #005b94;
+  text-decoration: underline;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.back-link:visited {
+  color: #551a8b;
+}
+
+/* Utility Button (Highlight AP Key Terms) */
+.utility-btn {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 0.95rem;
+  padding: 6px 12px;
+  background-color: #f4eef8;
+  color: #551d75;
+  border: 1px solid #551d75;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.utility-btn:hover {
+  background-color: #551d75;
+  color: #ffffff;
+}
+
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+/* Key Term Highlight Toggle State */
+.key-term.highlighted {
+  background-color: #fff3a8;
+  padding: 0 3px;
+  font-weight: bold;
+}
+
+/* Notes Sections & Lists */
+.notes-section {
+  margin-bottom: 38px;
+}
+
+.section-heading {
+  font-size: 1.75rem;
+  font-weight: bold;
+  margin: 0 0 12px 0;
+}
+
+.section-heading a:link,
+.outer-list a:link,
+.inner-list a:link,
+.weaknesses-table a:link {
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+.section-heading a:visited,
+.outer-list a:visited,
+.inner-list a:visited,
+.weaknesses-table a:visited {
+  color: #551a8b;
+}
+
+.outer-list {
+  margin: 0;
+  padding-left: 24px;
+  font-size: 1.12rem;
+  line-height: 1.45;
+}
+
+.outer-list > li {
+  margin-bottom: 10px;
+}
+
+.inner-list {
+  margin-top: 4px;
+  margin-bottom: 6px;
+  padding-left: 24px;
+  list-style-type: disc;
+}
+
+.inner-list > li {
+  margin-bottom: 4px;
+}
+
+/* Weaknesses Table */
+.table-container {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.weaknesses-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.weaknesses-table th,
+.weaknesses-table td {
+  border-right: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.weaknesses-table th:last-child,
+.weaknesses-table td:last-child {
+  border-right: none;
+}
+
+.weaknesses-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.weaknesses-table th {
+  font-weight: bold;
+  font-size: 1.1rem;
+  border-bottom: 2px solid #000000;
+}
+
+.weaknesses-table td:nth-child(1) {
+  width: 24%;
+}
+
+.weaknesses-table td:nth-child(2) {
+  width: 38%;
+}
+
+.weaknesses-table td:nth-child(3) {
+  width: 38%;
+}
+
+/* AP Exam Quick Check Box */
+.quiz-box {
+  margin-top: 45px;
+  padding: 20px 24px;
+  border: 2px solid #551d75;
+  background-color: #faf7fc;
+}
+
+.quiz-heading {
+  font-size: 1.5rem;
+  margin: 0 0 12px 0;
+  color: #551d75;
+}
+
+.quiz-question {
+  font-size: 1.1rem;
+  line-height: 1.45;
+  margin: 0 0 15px 0;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-option {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.05rem;
+  text-align: left;
+  padding: 10px 14px;
+  background-color: #ffffff;
+  border: 1px solid #888888;
+  cursor: pointer;
+}
+
+.quiz-option:hover {
+  background-color: #f0e6f6;
+}
+
+.quiz-option.correct {
+  background-color: #dff5e3;
+  border-color: #1e7e34;
+  font-weight: bold;
+}
+
+.quiz-option.incorrect {
+  background-color: #fde2e2;
+  border-color: #bd2130;
+}
+
+.quiz-feedback {
+  margin: 14px 0 0 0;
+  font-size: 1.05rem;
+  font-weight: bold;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 980px) {
+  .header-content {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .prev-unit-link,
+  .next-unit-link {
+    position: static;
+  }
+
+  .main-title {
+    font-size: 2.4rem;
+  }
+}
