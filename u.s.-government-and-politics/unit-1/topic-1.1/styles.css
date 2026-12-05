@@ -56,16 +56,6 @@ header a:visited,
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.prev-unit-link {
-  left: 0;
-}
-
-/* Hover Shift Left for Previous Unit */
-.prev-unit-link:hover {
-  transform: translateX(-6px);
-  opacity: 0.9;
-}
-
 .next-unit-link {
   right: 0;
 }
