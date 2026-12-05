@@ -49,11 +49,21 @@ html, body {
   color: #ffffff;
   text-decoration: none;
   font-weight: bold;
-  font-size: 1.05rem;
+  font-size: 1.05rem; /* Matches standard text sizing cleanly */
 }
 
 .next-topic-link:hover {
   text-decoration: underline;
+}
+
+/* Smooth hover transition for the arrow */
+.next-topic-link .arrow {
+  display: inline-block;
+  transition: transform 0.2s ease-in-out;
+}
+
+.next-topic-link:hover .arrow {
+  transform: translateX(5px);
 }
 
 /* Main Content Wrapper */
