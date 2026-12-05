@@ -45,18 +45,17 @@ html, body {
 .next-topic-link:visited {
   position: absolute;
   right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 32px; /* Matches the vertical alignment of the main title row */
   color: #ffffff;
   text-decoration: none;
   font-weight: bold;
-  font-size: 1.45rem;
+  font-size: 1.25rem;
   transition: transform 0.2s ease-in-out;
 }
 
 .next-topic-link:hover {
   text-decoration: none;
-  transform: translate(5px, -50%);
+  transform: translateX(5px);
 }
 
 /* Main Content Wrapper */
