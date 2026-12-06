@@ -151,7 +151,7 @@ html, body {
 .section-heading a:link,
 .outer-list a:link,
 .inner-list a:link,
-.chambers-table a:link {
+.rules-table a:link {
   color: #0000ee;
   text-decoration: underline;
 }
@@ -159,7 +159,7 @@ html, body {
 .section-heading a:visited,
 .outer-list a:visited,
 .inner-list a:visited,
-.chambers-table a:visited {
+.rules-table a:visited {
   color: #551a8b;
 }
 
@@ -185,53 +185,55 @@ html, body {
   margin-bottom: 4px;
 }
 
-/* Chambers Comparison Table */
+.sub-inner-list {
+  margin-top: 3px;
+  margin-bottom: 4px;
+  padding-left: 22px;
+  list-style-type: circle;
+}
+
+/* Chamber Rules & Procedures Table Styling (Full Grid Borders Fixed) */
 .table-container {
   overflow-x: auto;
   margin-top: 12px;
 }
 
-.chambers-table {
+.rules-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 1.05rem;
   line-height: 1.4;
+  border: 1px solid #000000;
 }
 
-.chambers-table th,
-.chambers-table td {
-  border-right: 1px solid #000000;
-  border-bottom: 1px solid #000000;
+.rules-table th,
+.rules-table td {
+  border: 1px solid #000000;
   padding: 10px 12px;
   text-align: left;
   vertical-align: top;
 }
 
-.chambers-table th:last-child,
-.chambers-table td:last-child {
-  border-right: none;
-}
-
-.chambers-table tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.chambers-table th {
+.rules-table th {
   font-weight: bold;
   font-size: 1.1rem;
+  background-color: #f8f4fc;
   border-bottom: 2px solid #000000;
 }
 
-.chambers-table td:nth-child(1) {
-  width: 22%;
+.rules-table td:nth-child(1) {
+  width: 21%;
 }
 
-.chambers-table td:nth-child(2) {
-  width: 39%;
+.rules-table td.chamber-cell {
+  width: 19%;
+  background-color: #faf7fc;
+  text-align: center;
+  font-weight: bold;
 }
 
-.chambers-table td:nth-child(3) {
-  width: 39%;
+.rules-table td:last-child {
+  width: 60%;
 }
 
 /* AP Exam Quick Check Box */
