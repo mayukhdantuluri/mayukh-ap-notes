@@ -193,14 +193,22 @@ removeImageBtn.addEventListener('click', () => {
 
                 //Handling 503 errors with exponetial backoff and random jitter
 
-                if (response.status == 503) {
+                if (response.status === 503) {
                     if (attempt < maxRetries - 1) {
+
                         const jittery = Math.random() * 1000;
                         const delay = Math.pow(2, attempt) * 1000 + jittery;
 
-                        console.warn(`503 overload error on ${model}. Retrying  in ${Math.round(delay)}ms (Attmept ${attempt+ 1} out of ${maxRetries})`)
+                        console.warn(`503 overload error on ${model}. Retrying in ${Math.round(delay)}ms`);
+
+                        await new Promise(resolve => setTimeout(resolve, delay));
+
+                        continue;
+
                     } else {
-                         throw new Error(`Model ${model} exhausted after ${maxRetries} attempts with 503 Service Unavailable.`);
+                        throw new Error(
+                            `Model ${model} exhausted after ${maxRetries} attempts with 503.`
+                        );
                     }
                 }
 
@@ -295,12 +303,37 @@ async function handleUserMessage() {
         chatBody.scrollTop = chatBody.scrollHeight;
 
         // Fetch reply from Cloudflare Worker backend
-        const aiReply = await getAIResponse(chatHistory);
-        
-        chatHistory.push({ role: "model", parts: [{ text: aiReply }]});
+        let aiReply;
 
-        // Remove loading text
-        document.getElementById(loadingId).remove();
+        try {
+            aiReply = await getAIResponse(chatHistory);
+
+            if (!aiReply) {
+                throw new Error("The AI returned an empty response.");
+            }
+
+        } catch (error) {
+
+            console.error("AI response failed:", error);
+
+            loadingDiv.remove();
+
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'chat-message ai-message';
+            errorDiv.textContent = "RianGPT: Sorry, something went wrong. Please try again.";
+
+            chatBody.appendChild(errorDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            return;
+        }
+
+        chatHistory.push({
+            role: "model",
+            parts: [{ text: aiReply }]
+        });
+
+        loadingDiv.remove();
 
         // Final AI reponse bubble container
 
