@@ -183,9 +183,9 @@ html, body {
   margin-bottom: 4px;
 }
 
-/* AP Exam Quick Check Box */
+/* AP Exam Quick Check & Cumulative Quiz Boxes */
 .quiz-box {
-  margin-top: 45px;
+  margin-top: 32px;
   padding: 20px 24px;
   border: 2px solid #551d75;
   background-color: #faf7fc;
@@ -238,6 +238,38 @@ html, body {
   margin: 14px 0 0 0;
   font-size: 1.05rem;
   font-weight: bold;
+}
+
+/* Chapter 10 Cumulative Review Styling */
+.chapter-review-section {
+  margin-top: 55px;
+  padding-top: 25px;
+  border-top: 3px solid #551d75;
+}
+
+.chapter-review-heading {
+  font-size: 1.85rem;
+  color: #551d75;
+  margin: 0 0 8px 0;
+}
+
+.chapter-review-intro {
+  font-size: 1.1rem;
+  margin: 0 0 20px 0;
+}
+
+.cumulative-item {
+  margin-top: 22px;
+}
+
+.score-summary {
+  margin-top: 24px;
+  padding: 14px 18px;
+  background-color: #551d75;
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
 }
 
 /* Responsive Adjustments */
