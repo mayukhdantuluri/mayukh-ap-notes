@@ -16,12 +16,22 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // 2. AP Exam Quick-Check Quiz Logic
-  const quizBox = document.querySelector(".quiz-box");
-  if (quizBox) {
-    const optionsContainer = quizBox.querySelector(".quiz-options");
-    const buttons = quizBox.querySelectorAll(".quiz-option");
-    const feedback = quizBox.querySelector(".quiz-feedback");
+  // 2. Interactive Quiz Handler (Supports Quick Check & Chapter 10 Review)
+  const quizBoxes = document.querySelectorAll(".quiz-box");
+  const scoreDisplay = document.getElementById("chapter-score");
+
+  function updateCumulativeScore() {
+    if (!scoreDisplay) return;
+    const correctCumulative = document.querySelectorAll(
+      ".cumulative-item .quiz-option.correct"
+    ).length;
+    scoreDisplay.textContent = correctCumulative;
+  }
+
+  quizBoxes.forEach(function (box) {
+    const optionsContainer = box.querySelector(".quiz-options");
+    const buttons = box.querySelectorAll(".quiz-option");
+    const feedback = box.querySelector(".quiz-feedback");
     const explanation = optionsContainer
       ? optionsContainer.getAttribute("data-explanation")
       : "Correct!";
@@ -42,9 +52,11 @@ document.addEventListener("DOMContentLoaded", function () {
           button.classList.add("incorrect");
           feedback.style.color = "#bd2130";
           feedback.textContent =
-            "Not quite—review the Right to Legal Counsel (Gideon v. Wainwright) section above.";
+            "Not quite—review the notes above and try another choice.";
         }
+
+        updateCumulativeScore();
       });
     });
-  }
+  });
 });
